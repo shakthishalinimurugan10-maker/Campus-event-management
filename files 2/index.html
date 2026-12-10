@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Event Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>Campus Events</h1>
+      <nav>
+        <button class="tab active" data-view="events">Events</button>
+        <button class="tab" data-view="registrations">My registrations <span id="regCount" class="badge">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- EVENTS VIEW -->
+    <section id="eventsView">
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search events by name, venue or keyword" aria-label="Search events">
+        <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
+      </div>
+      <p id="resultInfo" class="muted"></p>
+      <div id="eventList" class="grid"></div>
+    </section>
+
+    <!-- REGISTRATIONS VIEW -->
+    <section id="registrationsView" hidden>
+      <h2>Submitted registrations</h2>
+      <div id="regList"></div>
+    </section>
+  </main>
+
+  <!-- EVENT DETAILS + REGISTRATION MODAL -->
+  <div id="modal" class="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button id="closeModal" class="close" aria-label="Close">&times;</button>
+      <p id="mCategory" class="tag"></p>
+      <h2 id="mTitle"></h2>
+      <dl class="meta">
+        <dt>Date</dt><dd id="mDate"></dd>
+        <dt>Time</dt><dd id="mTime"></dd>
+        <dt>Venue</dt><dd id="mVenue"></dd>
+        <dt>Seats left</dt><dd id="mSeats"></dd>
+      </dl>
+      <p id="mDesc"></p>
+
+      <form id="regForm" novalidate>
+        <h3>Register for this event</h3>
+        <label>Full name
+          <input id="fName" required minlength="3" autocomplete="name">
+          <small class="err" data-for="fName"></small>
+        </label>
+        <label>College email
+          <input id="fEmail" type="email" required autocomplete="email">
+          <small class="err" data-for="fEmail"></small>
+        </label>
+        <div class="row">
+          <label>Department
+            <input id="fDept" required>
+            <small class="err" data-for="fDept"></small>
+          </label>
+          <label>Year
+            <select id="fYear" required>
+              <option value="">Select</option>
+              <option>1st year</option><option>2nd year</option>
+              <option>3rd year</option><option>4th year</option>
+            </select>
+            <small class="err" data-for="fYear"></small>
+          </label>
+        </div>
+        <button type="submit" class="primary" id="submitBtn">Register</button>
+        <p id="formMsg" class="muted" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
